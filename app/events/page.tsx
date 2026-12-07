@@ -61,6 +61,8 @@ export default function EventsCatalogPage() {
         body: JSON.stringify({
           eventId: bookingEvent.id,
           tierId: selectedTier.id,
+          eventTitle: `${bookingEvent.title} — ${selectedTier.name}`,
+          unitPriceCents: Math.round(selectedTier.price * 100),
           quantity: ticketQuantity,
           customerName: "Alex Vance",
           customerEmail: "alex.vance@eventvibe.io",
@@ -91,6 +93,10 @@ export default function EventsCatalogPage() {
       const stored = localStorage.getItem("eventvibe_tickets");
       const list = stored ? JSON.parse(stored) : [];
       localStorage.setItem("eventvibe_tickets", JSON.stringify([newPass, ...list]));
+
+      if (data.mode === "stripe" && typeof data.checkoutUrl === "string" && data.checkoutUrl.startsWith("http")) {
+        window.location.assign(data.checkoutUrl);
+      }
     } catch (err) {
       alert("Payment processing error");
     } finally {
