@@ -121,6 +121,38 @@ export async function POST(request: Request) {
 
     serverEvents = [newEvent, ...serverEvents];
 
+    if (isDatabaseConfigured()) {
+      try {
+        const start = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
+        const end = new Date(start.getTime() + 2 * 24 * 60 * 60 * 1000);
+        await prisma.event.create({
+          data: {
+            id: newEvent.id,
+            title: newEvent.title,
+            slug: `${newEvent.slug}-${Date.now()}`,
+            description: newEvent.description,
+            category: newEvent.category,
+            city: newEvent.city,
+            venue: newEvent.venue,
+            startDate: start,
+            endDate: end,
+            tiers: {
+              create: newEvent.tiers.map((t) => ({
+                name: t.name,
+                tierType: t.tierType,
+                priceInCents: Math.round(Number(t.price) * 100),
+                capacity: Number(t.capacity) || 100,
+                soldCount: Number(t.soldCount) || 0,
+                perks: t.perks || [],
+              })),
+            },
+          },
+        });
+      } catch (dbErr) {
+        console.warn("[Events API] Database create error, stored in memory:", (dbErr as Error).message);
+      }
+    }
+
     return NextResponse.json({
       success: true,
       message: "Event published to schedule",
