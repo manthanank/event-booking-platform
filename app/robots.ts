@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://event-booking-platform-manthan.vercel.app/sitemap.xml",
+    sitemap: "https://event-booking-platform-app.netlify.app/sitemap.xml",
   };
 }
 

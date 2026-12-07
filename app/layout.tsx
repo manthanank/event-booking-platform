@@ -11,7 +11,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://event-booking-platform-ruddy.vercel.app"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://event-booking-platform-app.netlify.app"),
   title: "EventVibe • Global Tech Conferences & Ticket Booking",
   description:
     "Enterprise event ticketing platform with Stripe payments, instant QR code passes, and organizer gate validation powered by Next.js 15 and PostgreSQL.",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     title: "EventVibe Enterprise",
     description: "Enterprise event booking and QR gate validation platform.",
     type: "website",
-    url: "https://event-booking-platform-ruddy.vercel.app",
+    url: "https://event-booking-platform-app.netlify.app",
     siteName: "EventVibe",
   },
   twitter: {

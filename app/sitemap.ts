@@ -1,7 +1,7 @@
 import { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://event-booking-platform-manthan.vercel.app";
+  const baseUrl = "https://event-booking-platform-app.netlify.app";
   return [
     {
       url: `${baseUrl}`,
