@@ -10,7 +10,7 @@ EventVibe is a full-stack event discovery, transactional ticket booking, and org
 - Database: PostgreSQL with Prisma ORM (`prisma/schema.prisma`)
 - Payments: Stripe Checkout & Webhook event simulation
 - Check-in: Deterministic QR Code Pass generation & camera scanner simulator
-- Analytics: Recharts & Vercel Web Analytics / Speed Insights
+- Analytics: Recharts & Netlify Edge Telemetry
 
 ## Key Routes
 - `/`: Enterprise marketing landing page with interactive ticket pricing calculator, event countdown clock, and organizer testimonials.

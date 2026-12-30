@@ -4,9 +4,16 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import EventNavbar from "@/components/EventNavbar";
 import { 
-  QrCode, CheckCircle2, AlertTriangle, Scan, 
-  Users, ShieldCheck, Clock, ArrowRight, RefreshCw 
+  QrCode, CheckCircle2, AlertTriangle, 
+  ShieldCheck 
 } from "lucide-react";
+
+interface StoredPassRecord {
+  qrPassCode: string;
+  customerName: string;
+  tierName: string;
+  isScanned?: boolean;
+}
 
 interface ScanRecord {
   id: string;
@@ -63,10 +70,10 @@ export default function GateScannerPage() {
       if (stored) {
         const parsed = JSON.parse(stored);
         if (Array.isArray(parsed)) {
-          setUserPassCodes(parsed.map((p: any) => p.qrPassCode));
+          setUserPassCodes((parsed as StoredPassRecord[]).map((p) => p.qrPassCode));
         }
       }
-    } catch (e) {}
+    } catch {}
   }, []);
 
   const handleScanPass = (codeToScan?: string) => {
@@ -78,12 +85,12 @@ export default function GateScannerPage() {
       let result: ScanRecord;
 
       // Check localStorage passes first
-      let foundTicket: any = null;
+      let foundTicket: StoredPassRecord | null = null;
       try {
         const stored = localStorage.getItem("eventvibe_tickets");
         if (stored) {
-          const parsed = JSON.parse(stored);
-          const idx = parsed.findIndex((p: any) => p.qrPassCode.toUpperCase() === code);
+          const parsed = JSON.parse(stored) as StoredPassRecord[];
+          const idx = parsed.findIndex((p) => p.qrPassCode.toUpperCase() === code);
           if (idx !== -1) {
             foundTicket = parsed[idx];
             if (foundTicket.isScanned) {
@@ -109,7 +116,7 @@ export default function GateScannerPage() {
             }
           }
         }
-      } catch (e) {}
+      } catch {}
 
       if (!foundTicket) {
         if (code === "EVT-VIP-98421") {

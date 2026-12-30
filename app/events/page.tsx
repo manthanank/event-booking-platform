@@ -6,8 +6,8 @@ import EventNavbar from "@/components/EventNavbar";
 import { INITIAL_EVENTS } from "@/lib/mock-data";
 import { EventItem, TicketTier } from "@/lib/types";
 import { 
-  Calendar, MapPin, Clock, Users, Ticket, 
-  Search, Filter, CheckCircle2, ArrowRight, X, Shield 
+  Calendar, MapPin, Ticket, 
+  Search, CheckCircle2, ArrowRight, X 
 } from "lucide-react";
 
 export default function EventsCatalogPage() {
@@ -19,10 +19,14 @@ export default function EventsCatalogPage() {
   const [ticketQuantity, setTicketQuantity] = useState(1);
   const [isProcessing, setIsProcessing] = useState(false);
   const [bookingSuccess, setBookingSuccess] = useState<string | null>(null);
+  const [bookingError, setBookingError] = useState<string | null>(null);
 
   React.useEffect(() => {
     fetch("/api/events")
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
       .then((data) => {
         if (data.events && Array.isArray(data.events)) {
           setEvents(data.events);
@@ -47,6 +51,7 @@ export default function EventsCatalogPage() {
     setSelectedTier(event.tiers[0]);
     setTicketQuantity(1);
     setBookingSuccess(null);
+    setBookingError(null);
   };
 
   const handleConfirmBooking = async (e: React.FormEvent) => {
@@ -54,6 +59,7 @@ export default function EventsCatalogPage() {
     if (!bookingEvent || !selectedTier) return;
 
     setIsProcessing(true);
+    setBookingError(null);
     try {
       const res = await fetch("/api/checkout", {
         method: "POST",
@@ -70,6 +76,10 @@ export default function EventsCatalogPage() {
       });
 
       const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || "Unable to complete ticket reservation.");
+      }
+
       setBookingSuccess(data.qrPassCode);
 
       // Save to localStorage
@@ -90,15 +100,23 @@ export default function EventsCatalogPage() {
         bookedAt: "Just now",
       };
 
-      const stored = localStorage.getItem("eventvibe_tickets");
-      const list = stored ? JSON.parse(stored) : [];
-      localStorage.setItem("eventvibe_tickets", JSON.stringify([newPass, ...list]));
+      if (typeof window !== "undefined") {
+        try {
+          const stored = window.localStorage.getItem("eventvibe_tickets");
+          const list = stored ? JSON.parse(stored) : [];
+          window.localStorage.setItem("eventvibe_tickets", JSON.stringify([newPass, ...list]));
+        } catch {}
+      }
 
-      if (data.mode === "stripe" && typeof data.checkoutUrl === "string" && data.checkoutUrl.startsWith("http")) {
+      if (
+        data.mode === "stripe" &&
+        typeof data.checkoutUrl === "string" &&
+        (data.checkoutUrl.startsWith("https://") || data.checkoutUrl.startsWith("/"))
+      ) {
         window.location.assign(data.checkoutUrl);
       }
     } catch (err) {
-      alert("Payment processing error");
+      setBookingError(err instanceof Error ? err.message : "Payment processing error. Please try again.");
     } finally {
       setIsProcessing(false);
     }
@@ -317,6 +335,12 @@ export default function EventsCatalogPage() {
                 </div>
 
                 {/* Total */}
+                {bookingError && (
+                  <div className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-300">
+                    {bookingError}
+                  </div>
+                )}
+
                 <div className="pt-3 border-t border-slate-800 flex items-center justify-between">
                   <div>
                     <span className="text-[11px] text-slate-500 block">Total Due (via Stripe)</span>

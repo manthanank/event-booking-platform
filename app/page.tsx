@@ -4,9 +4,8 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { 
-  Ticket, Sparkles, Database, ArrowRight, CheckCircle2, 
-  ChevronRight, Calendar, QrCode, CreditCard, ShieldCheck, 
-  Zap, Users, MapPin, Calculator, ExternalLink, Activity 
+  Ticket, Sparkles, ArrowRight, CheckCircle2, 
+  ChevronRight, Calendar, QrCode, Calculator, ExternalLink, Activity 
 } from "lucide-react";
 
 export default function EventBookingLandingPage() {
@@ -496,7 +495,7 @@ export default function EventBookingLandingPage() {
             <Link href="/scanner" className="hover:text-slate-300 transition">Gate Scanner</Link>
             <Link href="/analytics" className="hover:text-slate-300 transition">Analytics</Link>
             <Link href="/settings" className="hover:text-slate-300 transition">Settings</Link>
-            <a href="https://github.com/manthanank/event-booking-platform" target="_blank" rel="noreferrer" className="hover:text-slate-300 transition flex items-center gap-1">
+            <a href="https://github.com/manthanank/event-booking-platform" target="_blank" rel="noopener noreferrer" className="hover:text-slate-300 transition flex items-center gap-1">
               <span>GitHub</span>
               <ExternalLink className="w-3 h-3" />
             </a>

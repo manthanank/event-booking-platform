@@ -4,8 +4,7 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import EventNavbar from "@/components/EventNavbar";
 import { 
-  CreditCard, Database, Download, RefreshCw, CheckCircle2, 
-  ShieldCheck, Server, Code2 
+  CreditCard, Database, Download, RefreshCw, CheckCircle2 
 } from "lucide-react";
 
 export default function SettingsPage() {
@@ -207,8 +206,8 @@ model Booking {
                   <span className="font-mono text-violet-400">Deterministic QR Verification</span>
                 </div>
                 <div className="flex justify-between py-1.5 text-slate-300">
-                  <span>Analytics</span>
-                  <span className="font-mono text-violet-400">Vercel Analytics & Speed</span>
+                  <span>Deployment</span>
+                  <span className="font-mono text-violet-400">Netlify Edge &amp; Serverless</span>
                 </div>
               </div>
             </div>

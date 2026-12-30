@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
@@ -11,18 +11,14 @@ import {
   BarChart2,
   Settings,
   Layers,
-  Sparkles,
-  Zap,
   Menu,
   X,
   ExternalLink,
   CreditCard,
   Database,
-  User,
   LogOut,
   LogIn,
   Repeat,
-  Shield,
 } from "lucide-react";
 
 export function EventNavbar() {
@@ -30,6 +26,25 @@ export function EventNavbar() {
   const { user, isAuthenticated, login, logout, switchRole } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!userDropdownOpen) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setUserDropdownOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setUserDropdownOpen(false);
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [userDropdownOpen]);
 
   const navLinks = [
     { label: "Overview", href: "/", icon: Layers },
@@ -93,9 +108,12 @@ export function EventNavbar() {
           </div>
 
           {/* User Session Dropdown */}
-          <div className="relative">
+          <div className="relative" ref={dropdownRef}>
             {isAuthenticated && user ? (
               <button
+                type="button"
+                aria-expanded={userDropdownOpen}
+                aria-haspopup="menu"
                 onClick={() => setUserDropdownOpen(!userDropdownOpen)}
                 className="flex items-center gap-2.5 p-1.5 sm:px-3 sm:py-1.5 rounded-xl border border-slate-800 bg-slate-900 hover:border-slate-700 transition cursor-pointer"
               >

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { EventItem } from "@/lib/types";
+import { EventItem, TicketTierType } from "@/lib/types";
 import { INITIAL_EVENTS } from "@/lib/mock-data";
 import { prisma, isDatabaseConfigured } from "@/lib/prisma";
 
@@ -46,7 +46,7 @@ export async function GET(request: Request) {
           tiers: e.tiers.map((t) => ({
             id: t.id,
             name: t.name,
-            tierType: t.tierType as any,
+            tierType: t.tierType as TicketTierType,
             price: t.priceInCents / 100,
             capacity: t.capacity,
             soldCount: t.soldCount,
@@ -158,7 +158,7 @@ export async function POST(request: Request) {
       message: "Event published to schedule",
       event: newEvent,
     });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: "Failed to create event" }, { status: 500 });
   }
 }

@@ -2,6 +2,8 @@
 
 EventPulse is a Next.js 15 application designed for discovering global engineering conferences, reserving multi-tier tickets, and managing digital wallet passes with scannable QR tokens.
 
+**Live Demo:** [https://event-booking-platform-app.netlify.app](https://event-booking-platform-app.netlify.app)
+
 ## Key Features
 
 - **Dynamic Event Discovery (`/api/events`)**: Automated future schedule calculation relative to current date, category filtering, and venue search.
@@ -17,7 +19,7 @@ EventPulse is a Next.js 15 application designed for discovering global engineeri
 - **Styling**: Tailwind CSS, Framer Motion, Lucide Icons
 - **Payments**: Stripe Checkout Route Handlers
 - **Storage**: Browser Persistence with Server Fallback
-- **Deployment**: Vercel
+- **Deployment**: Netlify (`@netlify/plugin-nextjs`)
 
 ## API Endpoints
 
@@ -29,7 +31,7 @@ EventPulse is a Next.js 15 application designed for discovering global engineeri
 
 1. Navigate to the project directory:
    ```bash
-   cd c:\Users\manth\projects\event-booking-platform
+   cd event-booking-platform
    ```
 
 2. Install dependencies:

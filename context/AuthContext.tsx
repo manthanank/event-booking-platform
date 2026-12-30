@@ -48,20 +48,32 @@ const AuthContext = createContext<AuthContextType>({
   switchRole: () => {},
 });
 
+function safeReadSession(): UserSession | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const saved = window.localStorage.getItem("eventvibe_auth_session");
+    return saved ? (JSON.parse(saved) as UserSession) : null;
+  } catch {
+    return null;
+  }
+}
+
+function safeWriteSession(session: UserSession | null) {
+  if (typeof window === "undefined") return;
+  try {
+    if (session) {
+      window.localStorage.setItem("eventvibe_auth_session", JSON.stringify(session));
+    } else {
+      window.localStorage.removeItem("eventvibe_auth_session");
+    }
+  } catch {}
+}
+
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<UserSession | null>(null);
 
   useEffect(() => {
-    const saved = localStorage.getItem("eventvibe_auth_session");
-    if (saved) {
-      try {
-        setUser(JSON.parse(saved));
-      } catch {
-        setUser(DEMO_ATTENDEE);
-      }
-    } else {
-      setUser(DEMO_ATTENDEE);
-    }
+    setUser(safeReadSession() ?? DEMO_ATTENDEE);
   }, []);
 
   const login = (email: string, name?: string, role: "Attendee" | "Event Organizer" = "Attendee") => {
@@ -75,18 +87,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       ticketsCount: 1,
     };
     setUser(newUser);
-    localStorage.setItem("eventvibe_auth_session", JSON.stringify(newUser));
+    safeWriteSession(newUser);
   };
 
   const logout = () => {
     setUser(null);
-    localStorage.removeItem("eventvibe_auth_session");
+    safeWriteSession(null);
   };
 
   const switchRole = () => {
     setUser((prev) => {
       const next = prev?.role === "Event Organizer" ? DEMO_ATTENDEE : DEMO_ORGANIZER;
-      localStorage.setItem("eventvibe_auth_session", JSON.stringify(next));
+      safeWriteSession(next);
       return next;
     });
   };

@@ -6,8 +6,8 @@ import EventNavbar from "@/components/EventNavbar";
 import { INITIAL_BOOKINGS } from "@/lib/mock-data";
 import { BookingTicket } from "@/lib/types";
 import { 
-  Ticket, QrCode, Calendar, MapPin, Download, 
-  Share2, CheckCircle2, Clock, ShieldCheck, Sparkles 
+  QrCode, Calendar, MapPin, Download, 
+  CheckCircle2 
 } from "lucide-react";
 
 export default function TicketsWalletPage() {
@@ -21,7 +21,7 @@ export default function TicketsWalletPage() {
         const parsed = JSON.parse(stored);
         setTickets([...parsed, ...INITIAL_BOOKINGS]);
       }
-    } catch (e) {}
+    } catch {}
   }, []);
 
   const triggerToast = (msg: string) => {
